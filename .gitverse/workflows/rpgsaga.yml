@@ -1,0 +1,35 @@
+
+name: rpg saga
+on:
+  push:
+    paths:
+      - 'rpgsaga/**'
+  pull_request:
+    paths:
+      - 'rpgsaga/**'
+jobs:
+  saga-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Enable yarn via corepack
+        run: |
+          corepack enable
+          corepack prepare yarn@stable --activate
+      - name: Setup node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.13.x
+      - name: Install dependencies
+        run: |
+          cd ./rpgsaga/saga
+          yarn install --check-cache
+      - name: Lint Saga
+        run: |
+          cd ./rpgsaga/saga
+          yarn run lint
+      - name: Test Saga
+        run: |
+          cd ./rpgsaga/saga
+          yarn run test
