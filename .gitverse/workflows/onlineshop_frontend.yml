@@ -1,0 +1,35 @@
+
+name: onlineshop frontend
+
+on:
+  push:
+    paths:
+      - 'onlineshop/source/client/**'
+  pull_request:
+    paths:
+      - 'onlineshop/source/client/**'
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Enable yarn via corepack
+        run: |
+          corepack enable
+          corepack prepare yarn@stable --activate
+      - name: Setup node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.13.x
+      - name: Lint frontend
+        run: |
+          cd ./onlineshop/source/client/
+          yarn install --check-cache
+          yarn run lint
+      - name: Test client
+        run: |
+          cd ./onlineshop/source/client/
+          yarn install --check-cache
+          yarn run test
