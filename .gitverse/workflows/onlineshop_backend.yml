@@ -10,7 +10,7 @@ on:
 
 jobs:
   backend:
-    runs-on: ubuntu-latest
+    runs-on: img-ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -25,10 +25,10 @@ jobs:
       - name: Lint backend
         run: |
           cd ./onlineshop/source/server/
-          yarn install --check-cache
+          yarn install --check-cache --no-immutable
           yarn run lint
       - name: Test server
         run: |
           cd ./onlineshop/source/server/
-          yarn install --check-cache
+          yarn install --check-cache --no-immutable
           yarn run test

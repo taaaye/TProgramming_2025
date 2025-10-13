@@ -9,7 +9,7 @@ on:
       - 'rpgsaga/**'
 jobs:
   saga-ci:
-    runs-on: ubuntu-latest
+    runs-on: img-ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,7 +24,7 @@ jobs:
       - name: Install dependencies
         run: |
           cd ./rpgsaga/saga
-          yarn install --check-cache
+          yarn install --check-cache --no-immutable
       - name: Lint Saga
         run: |
           cd ./rpgsaga/saga
