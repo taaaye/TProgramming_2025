@@ -89,8 +89,8 @@ export default [{
                 object: true,
             },
         }, {
-            enforceForRenamedProperties: false,
-        }],
+                enforceForRenamedProperties: false,
+            }],
 
         "import/extensions": ["error", "ignorePackages", {
             ts: "never",
@@ -125,33 +125,38 @@ export default [{
             selector: "default",
             format: ["camelCase"],
         }, {
-            selector: ["memberLike"],
-            modifiers: ["private"],
-            format: ["camelCase"],
-            leadingUnderscore: "allow",
-        }, {
-            selector: ["enumMember", "variable"],
-            format: ["camelCase", "PascalCase", "UPPER_CASE"],
-        }, {
-            selector: "parameter",
-            format: ["camelCase"],
-            leadingUnderscore: "allow",
-            modifiers: ["unused"],
-        }, {
-            selector: "objectLiteralProperty",
+                selector: ["memberLike"],
+                modifiers: ["private"],
+                format: ["camelCase"],
+                leadingUnderscore: "allow",
+            }, {
+                selector: ["memberLike"],
+                modifiers: ["protected"],
+                format: ["camelCase"],
+                leadingUnderscore: "allow",
+            }, {
+                selector: ["enumMember", "variable"],
+                format: ["camelCase", "PascalCase", "UPPER_CASE"],
+            }, {
+                selector: "parameter",
+                format: ["camelCase"],
+                leadingUnderscore: "allow",
+                modifiers: ["unused"],
+            }, {
+                selector: "objectLiteralProperty",
 
-            filter: {
-                regex: "^[a-z]([a-z0-9-]+)?(__([a-z0-9]+-?)+)?(--([a-z0-9]+-?)+){0,2}$",
-                match: true,
-            },
+                filter: {
+                    regex: "^[a-z]([a-z0-9-]+)?(__([a-z0-9]+-?)+)?(--([a-z0-9]+-?)+){0,2}$",
+                    match: true,
+                },
 
-            format: null,
-        }, {
-            selector: "typeLike",
-            format: ["PascalCase"],
-        }, {
-            selector: "typeProperty",
-            format: ["snake_case", "camelCase"],
-        }],
+                format: null,
+            }, {
+                selector: "typeLike",
+                format: ["PascalCase"],
+            }, {
+                selector: "typeProperty",
+                format: ["snake_case", "camelCase"],
+            }],
     },
 }];
