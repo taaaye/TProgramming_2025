@@ -2,6 +2,8 @@
 
 # How to Work with this Project
 
+В любом проекте с nodejs начинать надо с файла package.json.
+
 This project is your Portfolio: your future interviewer will take a look at that repo and pay attention to:
 1. Repository Quality (Source Code, Branches, Commits, READMEs, etc.)
 1. Issues/Board/Milestones (how many issues/milesones were closed, tickets management quality, etc.)
